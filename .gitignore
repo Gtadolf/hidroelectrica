@@ -1,0 +1,47 @@
+# --- Python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# --- MATLAB / Simulink (artefactos generados) ---
+slprj/
+*.slxc
+*.autosave
+*.asv
+*.mex*
+*.mlappinstall
+*.mltbx
+sccprj/
+codegen/
+
+# --- Datos de planta (pesados / confidenciales) ---
+# Registros historicos crudos de Carhuac (~930 MB) y su version depurada
+# (se regenera con curated.py). Compartirlos por otro medio.
+datos_carhuac/
+datos_curated/
+datos_CentralX-/
+# --- Salidas generadas (se regeneran con main.m / analizar_tramos.py) ---
+resultados/
+log_*.txt
+*.mat
+!modelos/*.mat
+
+# --- Documentacion de terceros (copyright / tamano) ---
+# Normativa COES, informes del fabricante y libros de referencia.
+info/
+
+# --- Historial previo a git ---
+_historial/**/*.zip
+
+# --- Office / sistema ---
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Editores ---
+.vscode/
+.idea/

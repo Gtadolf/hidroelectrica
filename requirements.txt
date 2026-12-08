@@ -1,0 +1,29 @@
+# =============================================================================
+#  Requisitos del proyecto Evaluacion RPF PR-21 (Modelo Estandar COES)
+# =============================================================================
+#
+#  Arquitectura: Python ORQUESTA (lee datos, arma tramos, grafica, exporta) y
+#  MATLAB/Simulink SIMULA y ESTIMA (modelos/Modelo_Estandar_COES.slx +
+#  utils.m, via puente_python.m).
+#
+#  --- Software no instalable con pip ------------------------------------------
+#  MATLAB R2024a, con:
+#    - Simulink                 (Modelo_Estandar_COES.slx)
+#    - Optimization Toolbox     (lsqnonlin, estimacion de parametros)
+#  Python 3.9, 3.10 o 3.11      (unicas versiones que soporta el MATLAB
+#                                Engine de R2024a; NO sirve 3.12+)
+#
+#  --- Instalacion ------------------------------------------------------------
+#    py -3.11 -m venv .venv
+#    .venv\Scripts\activate
+#    python -m pip install -r requirements.txt
+#
+#  Si se usa otra version de MATLAB, cambiar matlabengine a la serie que le
+#  corresponde: R2023b -> 23.2.*, R2024a -> 24.1.*, R2024b -> 24.2.*,
+#  R2025a -> 25.1.*
+# -----------------------------------------------------------------------------
+
+matlabengine==24.1.*     # puente Python <-> MATLAB R2024a (simulacion Simulink)
+numpy>=1.24              # vectores P/f, tramos, correlacion
+pandas>=2.0              # tabla tramos.csv
+matplotlib>=3.7          # graficos por archivo y boxplots resumen
